@@ -1,7 +1,7 @@
-%global commit	3c668744f2242e453fdcd6dca36d3e1d82d0367a
+%global commit	06ae09c8d09ff62a8b69e45af67fc31974c30244
 
 Name:		driverctl
-Version:	0.95
+Version:	0.101
 Release:	1%{?dist}
 Summary:	Device driver control utility
 
@@ -49,6 +49,7 @@ by default.
 %{_sbindir}/driverctl
 %{_udevrulesdir}/*.rules
 %{_udevrulesdir}/../vfio_name
+%{_unitdir}/driverctl@.service
 %dir %{_sysconfdir}/driverctl.d
 %{_datadir}/bash-completion/
 %{_mandir}/man8/driverctl.8*
@@ -60,6 +61,12 @@ by default.
 %udev_rules_update
 
 %changelog
+* Fri Oct 19 2018 Timothy Redaelli <tredaelli@redhat.com> - 0.101-1
+- Fix shellcheck warnings (#1506969)
+- Install bash-completion as driverctl instead of driverctl-bash-completion.sh
+- fix load_override for non-PCI bus
+- Make sure driverctl had loaded all the overrides before basic.target (#1634160)
+
 * Tue Jan 31 2017 Timothy Redaelli <tredaelli@redhat.com> - 0.95-1
 - Update to 0.95
 - update URLs to new group-based location
