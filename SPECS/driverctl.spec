@@ -1,7 +1,7 @@
-%global commit	06ae09c8d09ff62a8b69e45af67fc31974c30244
+%global commit	385bd81e6e7520c9c0499d40c0cbb29fa384d7a1
 
 Name:		driverctl
-Version:	0.101
+Version:	0.108
 Release:	1%{?dist}
 Summary:	Device driver control utility
 
@@ -61,6 +61,11 @@ by default.
 %udev_rules_update
 
 %changelog
+* Mon Mar 11 2019 Timothy Redaelli <tredaelli@redhat.com> - 0.108-1
+- Fix bash autocompletion (#1698002)
+- Fix --no-save to do not always returns with exit code 1
+- Return error code when unbinding a device from a driver fails
+
 * Fri Oct 19 2018 Timothy Redaelli <tredaelli@redhat.com> - 0.101-1
 - Fix shellcheck warnings (#1506969)
 - Install bash-completion as driverctl instead of driverctl-bash-completion.sh
